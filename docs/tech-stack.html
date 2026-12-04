@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>Forensics_Sufyan — Tech Stack</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Anton+SC&family=IBM+Plex+Sans+Arabic:wght@300;400;600&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { background: #000; color: #fff; -webkit-font-smoothing: antialiased; }
+  body { width: 1800px; font-family: "IBM Plex Sans Arabic", "Space Mono", sans-serif; }
+  .mono { font-family: "Space Mono", monospace; }
+  .page { position: relative; padding: 80px 80px 64px; overflow: hidden; }
+  .dots { position: absolute; inset: 0; opacity: .05; background-image: radial-gradient(#fff 1px, transparent 1px); background-size: 24px 24px; pointer-events: none; }
+  .glow { position: absolute; width: 1100px; height: 1100px; left: -300px; top: -520px; border-radius: 50%;
+          background: radial-gradient(circle, rgba(142,127,148,.28) 0%, rgba(142,127,148,0) 65%); pointer-events: none; }
+  .watermark { position: absolute; left: 50%; top: 170px; transform: translateX(-50%); font-family: "Anton SC", sans-serif; font-size: 330px;
+               letter-spacing: -4px; line-height: 1; white-space: nowrap; opacity: .08; color: transparent;
+               background: radial-gradient(circle, rgba(142,127,148,0) 0%, #8E7F94 70%); -webkit-background-clip: text; background-clip: text; direction: ltr; }
+  header { position: relative; display: flex; justify-content: space-between; align-items: flex-start; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; height: 52px; padding: 0 22px; border-radius: 14px; background: rgba(255,255,255,.15);
+           font-family: "Space Mono", monospace; font-size: 18px; direction: ltr; }
+  .brand svg { width: 20px; height: 20px; }
+  .kicker { color: rgba(255,255,255,.4); font-family: "Space Mono", monospace; font-size: 15px; letter-spacing: .2em; text-transform: uppercase; direction: ltr; }
+  h1 { position: relative; margin-top: 64px; font-weight: 300; font-size: 104px; line-height: .95; letter-spacing: -.02em; }
+  h1 .en { display: block; font-family: "Space Mono", monospace; font-size: 40px; color: rgba(255,255,255,.45); letter-spacing: -.03em; margin-top: 22px; direction: ltr; text-align: right; }
+  .sup { position: relative; margin-top: 30px; display: flex; gap: 14px; align-items: center; color: rgba(255,255,255,.55); font-size: 22px; }
+  .sup .sep { color: rgba(255,255,255,.2); }
+  .sup .mono { font-size: 16px; color: rgba(255,255,255,.4); }
+
+  .grid { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 70px; }
+  .card { border: 1px solid rgba(255,255,255,.1); border-radius: 22px; background: rgba(255,255,255,.03); padding: 34px 36px 26px; }
+  .card.wide { grid-column: 1 / -1; }
+  .card-head { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; }
+  .card-head h2 { font-weight: 400; font-size: 34px; letter-spacing: -.01em; }
+  .card-head .tag { font-family: "Space Mono", monospace; font-size: 13px; letter-spacing: .2em; text-transform: uppercase; color: rgba(255,255,255,.35); direction: ltr; }
+  .row { display: grid; grid-template-columns: 300px 1fr; gap: 24px; align-items: baseline; padding: 13px 0; border-top: 1px solid rgba(255,255,255,.06); }
+  .row:first-of-type { border-top: 0; }
+  .tool { font-family: "Space Mono", monospace; font-size: 18px; font-weight: 700; direction: ltr; text-align: right; color: #fff; }
+  .use { font-size: 19px; line-height: 1.6; color: rgba(255,255,255,.62); }
+  .use b { color: #fff; font-weight: 600; }
+  .ai .tool { color: #fff; }
+  .pill { display: inline-block; font-family: "Space Mono", monospace; font-size: 12px; padding: 3px 10px; border-radius: 999px; margin-inline-start: 10px;
+          background: rgba(255,90,82,.15); color: #ff7b74; vertical-align: middle; direction: ltr; }
+  .pill.amber { background: rgba(245,177,76,.15); color: #f5b14c; }
+  .pill.green { background: rgba(62,207,142,.13); color: #3ecf8e; }
+  .cols4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 0 40px; }
+  .cols4 .row { grid-template-columns: 1fr; gap: 6px; }
+
+  footer { position: relative; margin-top: 46px; display: flex; justify-content: space-between; align-items: center; }
+  .chips { display: flex; gap: 12px; }
+  .chip { height: 48px; padding: 0 22px; border-radius: 999px; display: inline-flex; align-items: center; gap: 10px; font-size: 18px; border: 1px solid rgba(255,255,255,.12); color: rgba(255,255,255,.75); }
+  .chip.solid { background: #fff; color: #000; font-weight: 600; border-color: #fff; }
+  .copy { font-family: "Space Mono", monospace; font-size: 14px; color: rgba(255,255,255,.3); direction: ltr; }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="dots"></div>
+  <div class="glow"></div>
+  <div class="watermark">FORENSICS</div>
+
+  <header>
+    <div class="kicker">Digital Forensics · Course Project 2026</div>
+    <div class="brand">
+      <svg viewBox="-50 -50 100 100" fill="#fff"><g id="q"><path d="M 1.5,23 L 1.5,33 C 1.5,38.5 6,43 11.5,43 L 16.5,43 C 22,43 26.5,38.5 26.5,33 Q 28,28 33,26.5 C 38.5,26.5 43,22 43,16.5 L 43,11.5 C 43,6 38.5,1.5 33,1.5 L 23,1.5 Q 12,12 1.5,23 Z"/></g><use href="#q" transform="rotate(90)"/><use href="#q" transform="rotate(180)"/><use href="#q" transform="rotate(270)"/></svg>
+      Forensics_Sufyan
+    </div>
+  </header>
+
+  <h1>التقنيات المستخدمة في المشروع<span class="en">Tech Stack — AI × Digital Forensics</span></h1>
+  <div class="sup"><span>إشراف أ. إبراهيم شريف</span><span class="sep">/</span><span class="mono">Supervised by Mr. Ibrahim Sharif</span></div>
+
+  <div class="grid">
+    <!-- Backend -->
+    <section class="card">
+      <div class="card-head"><h2>الواجهة الخلفية</h2><span class="tag">Backend · Python</span></div>
+      <div class="row"><div class="tool">Python 3.13</div><div class="use">لغة البرمجة الأساسية للتحليل</div></div>
+      <div class="row"><div class="tool">libewf (pyewf)</div><div class="use">فتح ملفات <b>E01</b> وقراءة البصمة وبيانات الاستحواذ</div></div>
+      <div class="row"><div class="tool">The Sleuth Kit</div><div class="use">أنظمة الملفات NTFS / FAT / ext واسترجاع <b>المحذوفات</b></div></div>
+      <div class="row"><div class="tool">hashlib</div><div class="use">بصمات <b>MD5 · SHA-1 · SHA-256</b> لسلامة الدليل</div></div>
+      <div class="row"><div class="tool">python-registry</div><div class="use">تحليل <b>Registry</b>: الحسابات، USB، البرامج، الشبكة</div></div>
+      <div class="row"><div class="tool">sqlite3</div><div class="use"><b>سجل المتصفح</b> والتحميلات — <span dir="ltr">Chrome · Edge · Firefox</span></div></div>
+      <div class="row"><div class="tool">Pillow</div><div class="use">بيانات <b>EXIF</b> ومواقع <b>GPS</b> من الصور</div></div>
+      <div class="row"><div class="tool">scikit-learn</div><div class="use">نموذج <b>Isolation Forest</b> لكشف الشذوذ</div></div>
+      <div class="row"><div class="tool">pandas · numpy</div><div class="use">تنظيم البيانات وبناء <b>الخط الزمني</b></div></div>
+      <div class="row"><div class="tool">Ollama · Qwen3</div><div class="use"><b>مساعد تحقيق ذكي</b> محلي يجيب بالعربية</div></div>
+      <div class="row"><div class="tool">FastAPI · Uvicorn</div><div class="use">سيرفر <b>API</b> يربط التحليل بالواجهة</div></div>
+    </section>
+
+    <!-- Frontend -->
+    <section class="card">
+      <div class="card-head"><h2>الواجهة الأمامية</h2><span class="tag">Frontend · Web</span></div>
+      <div class="row"><div class="tool">React 18</div><div class="use">بناء الواجهة والمختبر التفاعلي</div></div>
+      <div class="row"><div class="tool">TypeScript</div><div class="use">كود منظّم وآمن من الأخطاء</div></div>
+      <div class="row"><div class="tool">Vite</div><div class="use">التشغيل السريع وبناء الموقع</div></div>
+      <div class="row"><div class="tool">Tailwind CSS</div><div class="use">التصميم ودعم <b>الموبايل</b></div></div>
+      <div class="row"><div class="tool">Framer Motion</div><div class="use">الحركات والانتقالات وظهور النصوص</div></div>
+      <div class="row"><div class="tool">Lenis</div><div class="use">التمرير الناعم Smooth Scroll</div></div>
+      <div class="row"><div class="tool">Bootstrap Icons</div><div class="use">الأيقونات</div></div>
+      <div class="row"><div class="tool">Google Fonts</div><div class="use">Space Mono · Anton SC · IBM Plex Sans Arabic</div></div>
+      <div class="row"><div class="tool">Fullscreen API</div><div class="use">زر <b>ملء الشاشة</b> للعرض</div></div>
+      <div class="row"><div class="tool">LAN Hosting</div><div class="use">فتح الموقع من أي جهاز على نفس الشبكة</div></div>
+      <div class="row"><div class="tool">RTL · عربي</div><div class="use">عرض النتائج والتقارير <b>بالعربية</b></div></div>
+    </section>
+
+    <!-- Forensic techniques -->
+    <section class="card wide">
+      <div class="card-head"><h2>تقنيات التحقيق الجنائي المطبّقة</h2><span class="tag">Forensic Techniques</span></div>
+      <div class="cols4">
+        <div class="row"><div class="tool">Hash Verification</div><div class="use">إثبات أن الدليل لم يتغير — سلسلة الحيازة</div></div>
+        <div class="row"><div class="tool">File Signatures</div><div class="use">كشف النوع الحقيقي للملف <b>والامتداد المزيف</b></div></div>
+        <div class="row"><div class="tool">Entropy Analysis</div><div class="use">كشف الملفات <b>المشفّرة</b> أو المخفية</div></div>
+        <div class="row"><div class="tool">Deleted Recovery</div><div class="use">استرجاع الملفات <b>المحذوفة</b> والمعزولة</div></div>
+        <div class="row"><div class="tool">Registry Forensics</div><div class="use">آثار نشاط المستخدم على Windows</div></div>
+        <div class="row"><div class="tool">Browser Forensics</div><div class="use">المواقع التي زيرت والملفات التي حُمّلت</div></div>
+        <div class="row"><div class="tool">Timeline Analysis</div><div class="use">ترتيب كل الأحداث حسب الوقت</div></div>
+        <div class="row"><div class="tool">Read-only</div><div class="use">تحليل بوضع القراءة فقط — <b>الدليل لا يُعدَّل</b></div></div>
+      </div>
+    </section>
+
+    <!-- AI -->
+    <section class="card wide ai">
+      <div class="card-head"><h2>الذكاء الاصطناعي في المشروع</h2><span class="tag">Artificial Intelligence</span></div>
+      <div class="cols4">
+        <div class="row"><div class="tool">Isolation Forest <span class="pill amber">ML</span></div><div class="use">تعلّم آلي غير موجّه يكشف <b>الملفات الشاذة</b></div></div>
+        <div class="row"><div class="tool">Expert Rules <span class="pill green">XAI</span></div><div class="use">قواعد خبيرة <b>تشرح سبب الشك</b> بالعربية</div></div>
+        <div class="row"><div class="tool">Risk Score <span class="pill">0–100</span></div><div class="use">دمج النموذج مع القواعد في <b>درجة خطورة</b> لكل ملف</div></div>
+        <div class="row"><div class="tool">Local LLM <span class="pill green">Qwen3</span></div><div class="use">يكتب <b>ملخص التحقيق</b> ويجيب عن أسئلة المحقق</div></div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="chips">
+      <span class="chip solid">مجاني ومفتوح المصدر</span>
+      <span class="chip">يعمل محلياً بالكامل</span>
+      <span class="chip">الأدلة لا تغادر الجهاز</span>
+    </div>
+    <div class="copy">© 2026 Forensics_Sufyan</div>
+  </footer>
+</div>
+</body>
+</html>
