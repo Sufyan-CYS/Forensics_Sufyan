@@ -1,0 +1,13 @@
+libewf-python
+pytsk3
+python-registry
+streamlit>=1.35
+scikit-learn
+pandas
+pyarrow
+plotly
+pillow
+requests
+fastapi
+uvicorn
+python-multipart
